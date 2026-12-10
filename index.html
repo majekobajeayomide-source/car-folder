@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Yuslurd Auto | Certified Luxury &amp; Executive Car Dealership</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#090D16',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 1. Strict Box Model & Viewport Containment */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+        img, svg, video, canvas, input, select, textarea, button {
+            max-width: 100%;
+        }
+
+        img, svg, video, canvas {
+            height: auto;
+            display: block;
+        }
+
+        section, header, footer, main, nav, article, aside, form {
+            max-width: 100%;
+        }
+
+        /* Fluid Responsive Typography */
+        .hero-heading {
+            font-size: clamp(1.85rem, 4.5vw, 3.5rem);
+            line-height: 1.1;
+        }
+
+        .section-heading {
+            font-size: clamp(1.5rem, 3.2vw, 2.35rem);
+            line-height: 1.18;
+        }
+
+        /* Subtle Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+
+        .car-card:hover .car-img {
+            transform: scale(1.04);
+        }
+
+        input[type="range"] {
+            accent-color: #D97706;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-amber-600 selection:text-white">
+
+    <!-- Outer App Shell Locking All Content Within Viewport Width -->
+    <div id="app-shell" class="w-full max-w-full overflow-x-hidden flex flex-col min-h-screen">
+
+        <!-- Top Dealership Announcement Strip -->
+        <div class="w-full bg-obsidian-950 text-slate-200 text-[11px] sm:text-xs py-2.5 px-3 sm:px-6 text-center font-medium tracking-wide border-b border-slate-800 break-words">
+            <span class="text-amber-400 font-semibold">150-Point Certified Inspection</span> &bull; Full Customs Duty Paid &bull; Nationwide Delivery
+        </div>
+
+        <!-- Sticky Single-Row Header -->
+        <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs">
+            <div class="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+
+                    <!-- Left: Brand Logo -->
+                    <a href="#home" class="flex items-center gap-2 sm:gap-2.5 group min-w-0 shrink">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-obsidian-900 text-amber-400 flex items-center justify-center shadow-sm shrink-0 group-hover:bg-amber-600 group-hover:text-white transition">
+                            <i data-lucide="car-front" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <span class="font-display text-base sm:text-xl lg:text-2xl font-extrabold tracking-tight text-obsidian-900 block leading-none truncate">
+                                YUSLURD <span class="text-amber-600">AUTO</span>
+                            </span>
+                            <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 block mt-0.5 truncate">
+                                Executive Dealership
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Center: Desktop Navigation Links -->
+                    <nav class="hidden lg:flex items-center space-x-7 text-sm font-semibold text-slate-700">
+                        <a href="#inventory" onclick="filterByBodyType('All')" class="hover:text-amber-600 transition py-2">Inventory</a>
+                        <a href="#inventory" onclick="filterByCondition('Brand New')" class="hover:text-amber-600 transition py-2">Brand New</a>
+                        <a href="#financing" class="hover:text-amber-600 transition py-2">Financing</a>
+                        <a href="#why-us" class="hover:text-amber-600 transition py-2">Why Yuslurd</a>
+                        <a href="#reviews" class="hover:text-amber-600 transition py-2">Reviews</a>
+                        <a href="#contact" class="hover:text-amber-600 transition py-2">Contact</a>
+                    </nav>
+
+                    <!-- Right: Compact Currency Toggle, Saved Garage Button & Mobile Hamburger -->
+                    <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                        <!-- Compact Currency Toggle -->
+                        <button id="currency-btn" onclick="toggleCurrency()" title="Switch Display Currency" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full border border-slate-300 bg-slate-50 hover:bg-slate-100 hover:border-obsidian-900 text-[11px] sm:text-xs font-extrabold text-obsidian-900 transition flex items-center gap-1 shrink-0">
+                            <span id="currency-label">₦ NGN</span>
+                            <i data-lucide="arrow-left-right" class="w-3 h-3 text-slate-500 hidden sm:inline"></i>
+                        </button>
+
+                        <!-- Saved Garage Icon Button with Badge -->
+                        <button onclick="toggleGarageDrawer(true)" aria-label="Open Saved Garage" class="relative px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-obsidian-900 text-white hover:bg-amber-600 transition shadow-sm flex items-center gap-1.5 shrink-0">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                            <span class="hidden sm:inline text-xs font-bold">Garage</span>
+                            <span id="garage-badge" class="bg-amber-500 text-obsidian-950 text-[10px] sm:text-[11px] font-extrabold w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center">
+                                0
+                            </span>
+                        </button>
+
+                        <!-- Mobile Hamburger Toggle -->
+                        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl text-slate-800 hover:bg-slate-100 transition shrink-0">
+                            <i data-lucide="menu" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Slide-Down Navigation (Strictly hidden when closed) -->
+            <div id="mobile-menu" class="hidden lg:hidden w-full bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1">
+                <a href="#inventory" onclick="filterByBodyType('All'); closeMobileMenu();" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">All Inventory</a>
+                <a href="#inventory" onclick="filterByCondition('Brand New'); closeMobileMenu();" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Brand-New Vehicles</a>
+                <a href="#financing" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Financing Calculator</a>
+                <a href="#why-us" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Why Choose Yuslurd Auto</a>
+                <a href="#reviews" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Buyer Reviews</a>
+                <a href="#contact" onclick="closeMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Contact Showroom</a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="w-full flex-1">
+
+            <!-- Hero Section & Multi-Column Quick Inventory Search Bar -->
+            <section id="home" class="w-full bg-obsidian-900 text-white py-10 sm:py-16 lg:py-20">
+                <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                        <!-- Hero Copy -->
+                        <div class="lg:col-span-6 space-y-5 min-w-0 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-amber-400 text-[11px] sm:text-xs font-bold uppercase tracking-wider max-w-full">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span class="truncate">Certified Luxury &amp; Executive Cars</span>
+                            </div>
+
+                            <h1 class="hero-heading font-display font-extrabold tracking-tight text-white break-words">
+                                Drive Excellence with <span class="text-amber-400">Yuslurd Auto</span>
+                            </h1>
+
+                            <p class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                                Discover accident-free Foreign Used (Tokunbo) and Brand-New vehicles inspected to perfection—complete with verifiable VIN history, full customs duty papers, and nationwide delivery.
+                            </p>
+
+                            <!-- Trust Badges -->
+                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3 pt-1">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs font-semibold text-slate-200">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i> VIN Verified
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs font-semibold text-slate-200">
+                                    <i data-lucide="file-check" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i> Custom Duty Paid
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs font-semibold text-slate-200">
+                                    <i data-lucide="truck" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i> Nationwide Delivery
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Hero Automotive Showcase -->
+                        <div class="lg:col-span-6 min-w-0 w-full">
+                            <div class="relative w-full rounded-3xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-800 aspect-[16/10]">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=80" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/960x600/1E293B/F8FAFC?text=Yuslurd+Auto+Showroom';"
+                                    alt="2022 Mercedes-Benz GLE 450 4MATIC at Yuslurd Auto" 
+                                    class="w-full h-auto max-w-full h-full object-cover object-center"
+                                >
+                                <!-- Bounded Spotlight Card -->
+                                <div class="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 bg-obsidian-950/90 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-slate-700/80 flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400 block">Featured Arrival</span>
+                                        <p class="font-display text-sm sm:text-base font-bold text-white truncate">2022 Mercedes-Benz GLE 450 4MATIC</p>
+                                        <p id="hero-highlight-price" class="text-xs sm:text-sm font-extrabold text-slate-300 mt-0.5">₦82,000,000</p>
+                                    </div>
+                                    <button onclick="openInspectModal(3)" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 text-xs font-extrabold shrink-0 transition">
+                                        Inspect
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Responsive 5-Column Quick Inventory Search Bar (1 col <640px, 2 cols sm, 5 cols lg) -->
+                    <div class="mt-8 sm:mt-12 w-full bg-white text-slate-900 p-4 sm:p-5 rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end">
+                            <div class="min-w-0">
+                                <label for="hero-make" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Make / Model</label>
+                                <select id="hero-make" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:border-obsidian-900">
+                                    <option value="All">All Makes</option>
+                                    <option value="Toyota">Toyota</option>
+                                    <option value="Lexus">Lexus</option>
+                                    <option value="Mercedes-Benz">Mercedes-Benz</option>
+                                    <option value="Honda">Honda</option>
+                                    <option value="Hyundai">Hyundai</option>
+                                </select>
+                            </div>
+
+                            <div class="min-w-0">
+                                <label for="hero-body" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Body Type</label>
+                                <select id="hero-body" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:border-obsidian-900">
+                                    <option value="All">All Body Types</option>
+                                    <option value="SUV">SUVs</option>
+                                    <option value="Sedan">Sedans</option>
+                                    <option value="Pickup Truck">Pickup Trucks</option>
+                                </select>
+                            </div>
+
+                            <div class="min-w-0">
+                                <label for="hero-condition" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Condition</label>
+                                <select id="hero-condition" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:border-obsidian-900">
+                                    <option value="All">All Conditions</option>
+                                    <option value="Foreign Used">Foreign Used</option>
+                                    <option value="Brand New">Brand New</option>
+                                </select>
+                            </div>
+
+                            <div class="min-w-0">
+                                <label for="hero-price" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Max Budget</label>
+                                <select id="hero-price" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:border-obsidian-900">
+                                    <option value="All">Any Price Range</option>
+                                    <option value="35000000">Up to ₦35M ($23k)</option>
+                                    <option value="65000000">Up to ₦65M ($42k)</option>
+                                    <option value="120000000">Up to ₦120M ($78k)</option>
+                                </select>
+                            </div>
+
+                            <div class="min-w-0 sm:col-span-2 lg:col-span-1">
+                                <button onclick="applyHeroFilter()" class="w-full py-2.5 px-4 rounded-xl bg-obsidian-900 hover:bg-amber-600 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                                    <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
+                                    <span>Find Cars</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certified Inventory Catalog Section -->
+            <section id="inventory" class="w-full py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div class="min-w-0">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600">Certified Showroom</span>
+                        <h2 class="section-heading font-display font-extrabold text-obsidian-900 mt-1">Available Vehicle Inventory</h2>
+                        <p class="text-slate-600 text-sm mt-1.5">Every vehicle includes verified VIN records, genuine customs duty papers, and a 150-point diagnostic pass.</p>
+                    </div>
+                    <div class="text-xs sm:text-sm font-semibold text-slate-600 shrink-0">
+                        Showing <span id="vehicle-count" class="text-obsidian-900 font-extrabold">9</span> certified vehicles
+                    </div>
+                </div>
+
+                <!-- Interactive Filter & Sort Toolbar -->
+                <div class="w-full bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs mb-8 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <!-- Wrapping Body Type Pills (Zero horizontal scrollbar) -->
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                            <button onclick="filterByBodyType('All')" data-body="All" class="body-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-obsidian-900 text-white transition">
+                                All Vehicles
+                            </button>
+                            <button onclick="filterByBodyType('SUV')" data-body="SUV" class="body-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                                SUVs
+                            </button>
+                            <button onclick="filterByBodyType('Sedan')" data-body="Sedan" class="body-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                                Sedans
+                            </button>
+                            <button onclick="filterByBodyType('Pickup Truck')" data-body="Pickup Truck" class="body-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                                Pickup Trucks
+                            </button>
+                        </div>
+
+                        <!-- Condition, Live Search & Price Sort Controls -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 min-w-0">
+                            <select id="condition-filter" onchange="renderInventory()" aria-label="Filter by condition" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:border-obsidian-900">
+                                <option value="All">Condition: All</option>
+                                <option value="Foreign Used">Foreign Used</option>
+                                <option value="Brand New">Brand New</option>
+                            </select>
+
+                            <div class="relative flex-1 sm:flex-initial min-w-0">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <input type="text" id="catalog-search" oninput="renderInventory()" placeholder="Search make, model, year..." class="w-full sm:w-48 pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-obsidian-900">
+                            </div>
+
+                            <select id="sort-select" onchange="renderInventory()" aria-label="Sort inventory by price" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:border-obsidian-900">
+                                <option value="featured">Sort: Featured</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="year-desc">Year: Newest First</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Responsive Vehicle Cards Grid -->
+                <div id="inventory-grid" class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                    <!-- Dynamically rendered by JavaScript -->
+                </div>
+
+                <!-- Empty Filter State -->
+                <div id="empty-inventory" class="hidden w-full text-center py-14 px-4 bg-white rounded-3xl border border-slate-200">
+                    <i data-lucide="car" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+                    <h3 class="font-display text-xl font-bold text-obsidian-900">No matching vehicles found</h3>
+                    <p class="text-slate-500 text-sm mt-1">Adjust your body type, condition, price budget, or search query to view available cars.</p>
+                    <button onclick="resetAllFilters()" class="mt-5 px-6 py-2.5 rounded-full bg-obsidian-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-amber-600 transition">
+                        Reset All Filters
+                    </button>
+                </div>
+            </section>
+
+            <!-- Interactive Auto Financing & Installment Calculator -->
+            <section id="financing" class="w-full bg-slate-100 border-y border-slate-200 py-14 sm:py-20">
+                <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-3xl mb-8 sm:mb-10">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600">Flexible Ownership</span>
+                        <h2 class="section-heading font-display font-extrabold text-obsidian-900 mt-1">Auto Financing &amp; Installment Calculator</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2">
+                            Select any vehicle from the Yuslurd Auto showroom, choose your initial down payment (30%–70%), and preview your monthly installment plan in real time.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+                        <!-- Left Column: Controls -->
+                        <div class="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-2xs space-y-6 min-w-0">
+                            <div class="min-w-0">
+                                <label for="calc-vehicle-select" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">1. Select Vehicle</label>
+                                <select id="calc-vehicle-select" onchange="updateFinancingCalc()" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm font-semibold text-obsidian-900 focus:outline-none focus:border-obsidian-900">
+                                    <!-- Populated dynamically -->
+                                </select>
+                            </div>
+
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap justify-between items-center mb-2 gap-2">
+                                    <label for="calc-downpayment" class="text-xs font-bold uppercase tracking-wider text-slate-600">2. Down Payment Percentage</label>
+                                    <span id="calc-downpayment-label" class="text-sm font-extrabold text-amber-600">40% (₦11,400,000)</span>
+                                </div>
+                                <input type="range" id="calc-downpayment" min="30" max="70" step="5" value="40" oninput="updateFinancingCalc()" class="w-full max-w-full h-2 bg-slate-200 rounded-lg cursor-pointer">
+                                <div class="flex justify-between text-[11px] text-slate-400 font-semibold mt-1.5">
+                                    <span>30% Min</span>
+                                    <span>50% Standard</span>
+                                    <span>70% Max</span>
+                                </div>
+                            </div>
+
+                            <div class="min-w-0">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">3. Loan Tenure (Months)</label>
+                                <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" id="tenure-buttons">
+                                    <button type="button" onclick="setTenure(6)" data-months="6" class="tenure-btn py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 hover:border-obsidian-900 transition">6 Mos</button>
+                                    <button type="button" onclick="setTenure(12)" data-months="12" class="tenure-btn py-2.5 rounded-xl bg-obsidian-900 text-white text-xs sm:text-sm font-bold transition">12 Mos</button>
+                                    <button type="button" onclick="setTenure(18)" data-months="18" class="tenure-btn py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 hover:border-obsidian-900 transition">18 Mos</button>
+                                    <button type="button" onclick="setTenure(24)" data-months="24" class="tenure-btn py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 hover:border-obsidian-900 transition">24 Mos</button>
+                                    <button type="button" onclick="setTenure(36)" data-months="36" class="tenure-btn py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 hover:border-obsidian-900 transition">36 Mos</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Real-Time Calculation Breakdown -->
+                        <div class="bg-obsidian-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col justify-between space-y-6 min-w-0">
+                            <div class="min-w-0">
+                                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Estimated Monthly Installment</span>
+                                <div class="mt-3 pb-5 border-b border-slate-800">
+                                    <p id="calc-monthly-output" class="font-display text-3xl sm:text-4xl font-extrabold text-white break-words">₦1,681,500 <span class="text-sm font-normal text-slate-400">/ mo</span></p>
+                                    <p class="text-xs text-slate-400 mt-1">Calculated at 1.5% monthly partner reducing rate</p>
+                                </div>
+
+                                <div class="mt-5 space-y-3 text-sm">
+                                    <div class="flex justify-between items-center gap-2">
+                                        <span class="text-slate-400">Vehicle Showroom Price</span>
+                                        <span id="calc-car-price" class="font-bold text-white truncate">₦28,500,000</span>
+                                    </div>
+                                    <div class="flex justify-between items-center gap-2">
+                                        <span class="text-slate-400">Initial Down Payment</span>
+                                        <span id="calc-deposit-amt" class="font-bold text-amber-400 truncate">₦11,400,000</span>
+                                    </div>
+                                    <div class="flex justify-between items-center gap-2">
+                                        <span class="text-slate-400">Financed Principal</span>
+                                        <span id="calc-financed-amt" class="font-bold text-white truncate">₦17,100,000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="applyForSelectedCalcVehicle()" class="w-full py-3.5 px-5 rounded-full bg-amber-500 hover:bg-amber-400 text-obsidian-950 font-extrabold text-sm transition shadow-lg">
+                                Inspect &amp; Reserve With This Plan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Yuslurd Auto (3-Column Feature Highlights) -->
+            <section id="why-us" class="w-full py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                    <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600">The Yuslurd Guarantee</span>
+                    <h2 class="section-heading font-display font-extrabold text-obsidian-900 mt-1">Why Choose Yuslurd Auto</h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">
+                        We eliminate the guesswork from buying foreign-used and brand-new automobiles with complete mechanical and legal transparency.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-2xs min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-extrabold text-obsidian-900">100% Genuine Customs Duty</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Every vehicle comes with verifiable Nigerian Customs Service clearance certificates and clean Carfax/AutoCheck VIN history reports.
+                        </p>
+                    </div>
+
+                    <div class="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-2xs min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                            <i data-lucide="wrench" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-extrabold text-obsidian-900">150-Point Diagnostic Inspection</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Certified engineers inspect engine compression, transmission shifting, suspension, electronics, and factory paint integrity before listing.
+                        </p>
+                    </div>
+
+                    <div class="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-2xs min-w-0">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+                            <i data-lucide="truck" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-display text-lg sm:text-xl font-extrabold text-obsidian-900">Insured Nationwide Delivery</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                            Whether you are in Lagos, Abuja, Osogbo, Ibadan, or Port Harcourt, we deliver safely to your doorstep via insured flatbed carriers.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Verified Buyer Reviews -->
+            <section id="reviews" class="w-full bg-slate-100 border-t border-slate-200 py-14 sm:py-20">
+                <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-600">Client Testimonials</span>
+                        <h2 class="section-heading font-display font-extrabold text-obsidian-900 mt-1">Trusted by Drivers Nationwide</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-2xs flex flex-col justify-between space-y-4 min-w-0">
+                            <div>
+                                <div class="flex items-center gap-1 text-amber-500 mb-3">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    "Purchased my 2020 Lexus RX 350 F Sport from Yuslurd Auto. The VIN report matched every detail, customs papers were verified on the spot, and the ride drives like brand new."
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100">
+                                <p class="font-display text-sm font-bold text-obsidian-900">Engr. Tunde Bakare</p>
+                                <p class="text-xs text-slate-500">Lekki, Lagos &bull; Verified Buyer</p>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-2xs flex flex-col justify-between space-y-4 min-w-0">
+                            <div>
+                                <div class="flex items-center gap-1 text-amber-500 mb-3">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    "Used the installment plan for my 2021 Toyota Camry XSE V6. The process was straightforward with zero hidden charges, and delivery to Abuja took less than 48 hours."
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100">
+                                <p class="font-display text-sm font-bold text-obsidian-900">Dr. Amina Suleiman</p>
+                                <p class="text-xs text-slate-500">Maitama, Abuja &bull; Verified Buyer</p>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-2xs flex flex-col justify-between space-y-4 min-w-0">
+                            <div>
+                                <div class="flex items-center gap-1 text-amber-500 mb-3">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    "Honest dealership! My mechanic scanned the 2022 Hilux Adventure before payment and confirmed zero fault codes. Highly recommend Yuslurd Auto for corporate and personal fleets."
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100">
+                                <p class="font-display text-sm font-bold text-obsidian-900">Chief Emeka Nwosu</p>
+                                <p class="text-xs text-slate-500">GRA, Port Harcourt &bull; Verified Buyer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Clean Multi-Column Dealership Footer -->
+        <footer id="contact" class="w-full bg-obsidian-950 text-slate-300 pt-14 pb-10 border-t border-slate-800">
+            <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-12 border-b border-slate-800">
+                    <!-- Column 1: Brand -->
+                    <div class="space-y-3 min-w-0">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-500 text-obsidian-950 flex items-center justify-center shrink-0">
+                                <i data-lucide="car-front" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-display text-xl font-extrabold text-white">YUSLURD <span class="text-amber-400">AUTO</span></span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Certified luxury SUVs, executive sedans, and 4x4 pickup trucks with verified VIN history and full customs duty clearance.
+                        </p>
+                    </div>
+
+                    <!-- Column 2: Quick Inventory -->
+                    <div class="min-w-0">
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Inventory</h4>
+                        <ul class="space-y-2.5 text-sm text-slate-400">
+                            <li><a href="#inventory" onclick="filterByBodyType('SUV')" class="hover:text-amber-400 transition">Luxury &amp; Midsize SUVs</a></li>
+                            <li><a href="#inventory" onclick="filterByBodyType('Sedan')" class="hover:text-amber-400 transition">Executive Sedans</a></li>
+                            <li><a href="#inventory" onclick="filterByBodyType('Pickup Truck')" class="hover:text-amber-400 transition">4x4 Pickup Trucks</a></li>
+                            <li><a href="#inventory" onclick="filterByCondition('Brand New')" class="hover:text-amber-400 transition">Brand-New Vehicles</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 3: Showroom Hours -->
+                    <div class="min-w-0">
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Showroom Hours</h4>
+                        <ul class="space-y-2 text-sm text-slate-400">
+                            <li>Mon – Fri: 8:30 AM – 6:30 PM</li>
+                            <li>Saturday: 9:00 AM – 5:30 PM</li>
+                            <li>Sunday: Private Inspection Only</li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 4: Contact & Showroom -->
+                    <div class="min-w-0">
+                        <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Showroom &amp; Contact</h4>
+                        <ul class="space-y-2.5 text-sm text-slate-400">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Plot 14 Admiralty Way, Lekki Phase 1, Lagos</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="phone" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <span>+234 (0) 809 555 0192</span>
+                            </li>
+                            <li class="flex items-center gap-2 break-all">
+                                <i data-lucide="mail" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                                <span>sales@yuslurdauto.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center sm:text-left">
+                    <p>&copy; 2026 Yuslurd Auto. All rights reserved.</p>
+                    <p>VIN Verified &bull; Custom Duty Paid &bull; Nationwide Delivery</p>
+                </div>
+            </div>
+        </footer>
+
+    </div><!-- End #app-shell -->
+
+    <!-- 6. VIEWPORT-BOUNDED MODALS, DRAWER & TOAST (Strictly display:none when inactive) -->
+
+    <!-- Vehicle Inspection & Test-Drive Modal -->
+    <div id="inspect-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-obsidian-950/75 backdrop-blur-xs overflow-y-auto">
+        <div class="bg-white rounded-3xl w-[calc(100%-1.5rem)] max-w-2xl max-h-[90vh] overflow-y-auto mx-auto p-4 sm:p-6 shadow-2xl border border-slate-200 relative my-auto">
+            <button onclick="closeInspectModal()" aria-label="Close vehicle details" class="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-10 w-9 h-9 rounded-full bg-slate-100 text-obsidian-900 hover:bg-obsidian-900 hover:text-white flex items-center justify-center transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="inspect-modal-body" class="min-w-0">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Garage Slide-Over Drawer -->
+    <div id="garage-drawer" class="fixed inset-0 z-50 hidden overflow-hidden">
+        <div onclick="toggleGarageDrawer(false)" class="fixed inset-0 bg-obsidian-950/60 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-md ml-auto h-full bg-slate-50 shadow-2xl flex flex-col justify-between border-l border-slate-200">
+            <div class="p-4 sm:p-5 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <h3 class="font-display text-lg sm:text-xl font-extrabold text-obsidian-900 truncate">Your Saved Garage</h3>
+                    <p id="garage-count-text" class="text-xs text-slate-500 mt-0.5">0 vehicles saved</p>
+                </div>
+                <button onclick="toggleGarageDrawer(false)" aria-label="Close garage" class="p-2 rounded-full hover:bg-slate-100 text-slate-700 shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="garage-items-list" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
+                <!-- Populated dynamically -->
+            </div>
+
+            <div id="garage-footer" class="p-4 sm:p-5 bg-white border-t border-slate-200 space-y-3">
+                <div class="flex justify-between items-center text-sm font-bold text-obsidian-900 gap-2">
+                    <span>Combined Fleet Value</span>
+                    <span id="garage-total-value" class="truncate">₦0</span>
+                </div>
+                <button onclick="openBulkInquiryModal()" class="w-full py-3.5 px-5 rounded-full bg-obsidian-900 hover:bg-amber-600 text-white font-bold text-sm transition shadow-md">
+                    Reserve Saved Vehicles
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reservation Confirmation Modal -->
+    <div id="bulk-inquiry-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-obsidian-950/75 backdrop-blur-xs overflow-y-auto">
+        <div class="bg-white rounded-3xl w-[calc(100%-1.5rem)] max-w-2xl max-h-[90vh] overflow-y-auto mx-auto p-4 sm:p-6 shadow-2xl border border-slate-200 relative my-auto">
+            <button onclick="closeBulkInquiryModal()" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 text-slate-600">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-600">Yuslurd Auto Concierge</span>
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-obsidian-900 mt-1">Reserve Saved Vehicles</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Complete your details below to lock in pricing and schedule inspection with a Yuslurd Auto advisor.</p>
+
+            <form onsubmit="submitBulkInquiry(event)" class="mt-5 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Full Name</label>
+                        <input type="text" id="bulk-name" required placeholder="e.g. Chinedu Adeyemi" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-obsidian-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Phone / WhatsApp</label>
+                        <input type="tel" id="bulk-phone" required placeholder="+234 800 000 0000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-obsidian-900">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Preferred Payment Method</label>
+                    <select id="bulk-payment" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-obsidian-900">
+                        <option value="Outright Bank Transfer">Outright Bank Transfer</option>
+                        <option value="Installment Financing Plan">Installment Financing Plan (30% - 70% Deposit)</option>
+                        <option value="Car Swap / Trade-In">Car Swap / Trade-In + Top-Up</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-full bg-obsidian-900 hover:bg-amber-600 text-white font-bold text-sm transition shadow-lg">
+                    Confirm Reservation Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Viewport-Safe Toast Notification -->
+    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-obsidian-900 text-white text-xs sm:text-sm font-semibold shadow-2xl border border-slate-700">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <span id="toast-msg" class="truncate">Action completed</span>
+    </div>
+
+    <script>
+        // --- 1. CERTIFIED 9-VEHICLE INVENTORY DATASET ---
+        const vehicles = [
+            {
+                id: 1,
+                year: 2021,
+                make: "Toyota",
+                title: "2021 Toyota Camry XSE V6",
+                bodyType: "Sedan",
+                condition: "Foreign Used",
+                priceNGN: 28500000,
+                priceUSD: 18500,
+                mileage: "22,400 km",
+                transmission: "8-Speed Automatic",
+                fuel: "Petrol",
+                engine: "3.5L V6",
+                drivetrain: "FWD",
+                vin: "4T1KZ1AK9MU******",
+                features: ["Panoramic Glass Roof", "JBL 9-Speaker Audio", "360° Bird's Eye Camera", "Cockpit Red Leather", "Apple CarPlay & Android Auto"],
+                image: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 2,
+                year: 2020,
+                make: "Lexus",
+                title: "2020 Lexus RX 350 F Sport",
+                bodyType: "SUV",
+                condition: "Foreign Used",
+                priceNGN: 46000000,
+                priceUSD: 29800,
+                mileage: "29,100 km",
+                transmission: "8-Speed Automatic",
+                fuel: "Petrol",
+                engine: "3.5L V6",
+                drivetrain: "AWD",
+                vin: "2T2HZMDA6LC******",
+                features: ["F Sport Adaptive Suspension", "Mark Levinson Surround Sound", "12.3-Inch Touchscreen", "Rioja Red Perforated Seats", "Kick-Sensor Power Tailgate"],
+                image: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 3,
+                year: 2022,
+                make: "Mercedes-Benz",
+                title: "2022 Mercedes-Benz GLE 450 4MATIC",
+                bodyType: "SUV",
+                condition: "Foreign Used",
+                priceNGN: 82000000,
+                priceUSD: 53200,
+                mileage: "19,800 km",
+                transmission: "9G-TRONIC Automatic",
+                fuel: "Mild Hybrid",
+                engine: "3.0L Inline-6 Turbo",
+                drivetrain: "4MATIC AWD",
+                vin: "4JGFB5KB6NA******",
+                features: ["Dual 12.3-Inch MBUX Screens", "Burmester Surround Sound", "AIRMATIC Air Suspension", "64-Color Ambient Lighting", "Soft-Close Doors"],
+                image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 4,
+                year: 2021,
+                make: "Honda",
+                title: "2021 Honda Accord Sport 2.0T",
+                bodyType: "Sedan",
+                condition: "Foreign Used",
+                priceNGN: 26800000,
+                priceUSD: 17400,
+                mileage: "26,500 km",
+                transmission: "10-Speed Automatic",
+                fuel: "Petrol",
+                engine: "2.0L VTEC Turbo",
+                drivetrain: "FWD",
+                vin: "1HGCV2F31MA******",
+                features: ["Wireless Apple CarPlay", "Heated Front Sport Seats", "Honda Sensing Safety Suite", "19-Inch Machine-Finished Alloys", "Remote Engine Start"],
+                image: "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 5,
+                year: 2023,
+                make: "Toyota",
+                title: "2023 Toyota Land Cruiser Prado TXL",
+                bodyType: "SUV",
+                condition: "Brand New",
+                priceNGN: 115000000,
+                priceUSD: 74600,
+                mileage: "65 km",
+                transmission: "6-Speed Automatic",
+                fuel: "Diesel",
+                engine: "2.8L Turbo Diesel",
+                drivetrain: "Full-Time 4WD",
+                vin: "JTEBR3FJ90K******",
+                features: ["7-Seater 3-Row Leather Cabin", "Center Console Cool Box", "Multi-Terrain Select & Crawl Control", "Tri-Zone Automatic Climate", "Full Customs Duty Paid"],
+                image: "https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 6,
+                year: 2019,
+                make: "Lexus",
+                title: "2019 Lexus ES 350 Luxury",
+                bodyType: "Sedan",
+                condition: "Foreign Used",
+                priceNGN: 34500000,
+                priceUSD: 22400,
+                mileage: "34,200 km",
+                transmission: "8-Speed Automatic",
+                fuel: "Petrol",
+                engine: "3.5L V6",
+                drivetrain: "FWD",
+                vin: "58ABZ1B19KU******",
+                features: ["Ventilated & Heated Leather Seats", "Power Rear Sunshade", "Wood-Trimmed Heated Steering", "Blind Spot Monitor", "Keyless Smart Entry"],
+                image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 7,
+                year: 2022,
+                make: "Toyota",
+                title: "2022 Toyota Hilux Adventure 4x4",
+                bodyType: "Pickup Truck",
+                condition: "Brand New",
+                priceNGN: 64000000,
+                priceUSD: 41500,
+                mileage: "90 km",
+                transmission: "6-Speed Automatic",
+                fuel: "Diesel",
+                engine: "2.8L Turbo Diesel",
+                drivetrain: "4x4 Part-Time 4WD",
+                vin: "MR0BA3CD400******",
+                features: ["Heavy-Duty Rear Differential Lock", "360-Degree Surround Camera", "Factory Bedliner & Sports Bar", "LED Projector Headlamps", "Hill Descent Control"],
+                image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 8,
+                year: 2020,
+                make: "Mercedes-Benz",
+                title: "2020 Mercedes-Benz C300 AMG Line",
+                bodyType: "Sedan",
+                condition: "Foreign Used",
+                priceNGN: 36000000,
+                priceUSD: 23300,
+                mileage: "28,700 km",
+                transmission: "9G-TRONIC Automatic",
+                fuel: "Petrol",
+                engine: "2.0L Inline-4 Turbo",
+                drivetrain: "RWD",
+                vin: "55SWF8DB4LU******",
+                features: ["AMG Body Styling & Diamond Grille", "10.25-Inch Center Display", "Burmester Premium Audio", "Panoramic Sunroof", "Active Brake Assist"],
+                image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 9,
+                year: 2021,
+                make: "Hyundai",
+                title: "2021 Hyundai Tucson Limited AWD",
+                bodyType: "SUV",
+                condition: "Foreign Used",
+                priceNGN: 27200000,
+                priceUSD: 17600,
+                mileage: "31,000 km",
+                transmission: "8-Speed Automatic",
+                fuel: "Petrol",
+                engine: "2.5L GDI 4-Cylinder",
+                drivetrain: "AWD",
+                vin: "KM8JECAE5MU******",
+                features: ["Blind-View Monitor in Cluster", "Bose Premium Sound System", "Remote Smart Parking Assist", "Panoramic Sunroof", "Hands-Free Smart Liftgate"],
+                image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80"
+            }
+        ];
+
+        // --- 2. APPLICATION STATE ---
+        let currency = 'NGN'; // 'NGN' or 'USD'
+        let activeBodyType = 'All';
+        let activeMake = 'All';
+        let activeMaxPriceNGN = 'All';
+        let savedGarageIds = [];
+        let selectedTenureMonths = 12;
+
+        // --- 3. CURRENCY FORMATTER ---
+        function formatPrice(car) {
+            if (currency === 'NGN') {
+                return '₦' + car.priceNGN.toLocaleString('en-NG');
+            } else {
+                return '$' + car.priceUSD.toLocaleString('en-US');
+            }
+        }
+
+        function formatAmount(amountNGN) {
+            if (currency === 'NGN') {
+                return '₦' + Math.round(amountNGN).toLocaleString('en-NG');
+            } else {
+                const ratio = 18500 / 28500000;
+                return '$' + Math.round(amountNGN * ratio).toLocaleString('en-US');
+            }
+        }
+
+        function toggleCurrency() {
+            currency = currency === 'NGN' ? 'USD' : 'NGN';
+            document.getElementById('currency-label').textContent = currency === 'NGN' ? '₦ NGN' : '$ USD';
+            document.getElementById('hero-highlight-price').textContent = formatPrice(vehicles[2]);
+            populateCalcDropdown();
+            updateFinancingCalc();
+            renderInventory();
+            renderGarageDrawer();
+            showToast(`Currency switched to ${currency === 'NGN' ? 'Nigerian Naira (₦)' : 'US Dollars ($)'}`);
+        }
+
+        // --- 4. FILTERING & INVENTORY RENDERING ---
+        function filterByBodyType(type) {
+            activeBodyType = type;
+            document.querySelectorAll('.body-tab').forEach(btn => {
+                if (btn.dataset.body === type) {
+                    btn.className = 'body-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-obsidian-900 text-white transition';
+                } else {
+                    btn.className = 'body-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                }
+            });
+            renderInventory();
+        }
+
+        function filterByCondition(conditionVal) {
+            document.getElementById('condition-filter').value = conditionVal;
+            renderInventory();
+        }
+
+        function applyHeroFilter() {
+            activeMake = document.getElementById('hero-make').value;
+            const body = document.getElementById('hero-body').value;
+            const cond = document.getElementById('hero-condition').value;
+            activeMaxPriceNGN = document.getElementById('hero-price').value;
+
+            document.getElementById('condition-filter').value = cond;
+            filterByBodyType(body);
+
+            document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetAllFilters() {
+            activeMake = 'All';
+            activeMaxPriceNGN = 'All';
+            document.getElementById('hero-make').value = 'All';
+            document.getElementById('hero-body').value = 'All';
+            document.getElementById('hero-condition').value = 'All';
+            document.getElementById('hero-price').value = 'All';
+            document.getElementById('catalog-search').value = '';
+            document.getElementById('condition-filter').value = 'All';
+            document.getElementById('sort-select').value = 'featured';
+            filterByBodyType('All');
+        }
+
+        function renderInventory() {
+            const grid = document.getElementById('inventory-grid');
+            const emptyBox = document.getElementById('empty-inventory');
+            const countLabel = document.getElementById('vehicle-count');
+
+            const conditionVal = document.getElementById('condition-filter').value;
+            const searchQuery = document.getElementById('catalog-search').value.toLowerCase().trim();
+            const sortVal = document.getElementById('sort-select').value;
+
+            let filtered = vehicles.filter(car => {
+                const matchMake = activeMake === 'All' || car.make === activeMake;
+                const matchBody = activeBodyType === 'All' || car.bodyType === activeBodyType;
+                const matchCond = conditionVal === 'All' || car.condition === conditionVal;
+                const matchPrice = activeMaxPriceNGN === 'All' || car.priceNGN <= parseInt(activeMaxPriceNGN, 10);
+                const matchSearch = car.title.toLowerCase().includes(searchQuery) ||
+                                    car.bodyType.toLowerCase().includes(searchQuery) ||
+                                    car.fuel.toLowerCase().includes(searchQuery) ||
+                                    String(car.year).includes(searchQuery);
+                return matchMake && matchBody && matchCond && matchPrice && matchSearch;
+            });
+
+            if (sortVal === 'price-asc') {
+                filtered.sort((a, b) => a.priceNGN - b.priceNGN);
+            } else if (sortVal === 'price-desc') {
+                filtered.sort((a, b) => b.priceNGN - a.priceNGN);
+            } else if (sortVal === 'year-desc') {
+                filtered.sort((a, b) => b.year - a.year);
+            }
+
+            countLabel.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            grid.innerHTML = filtered.map(car => {
+                const isSaved = savedGarageIds.includes(car.id);
+                const badgeStyle = car.condition === 'Brand New'
+                    ? 'bg-amber-500 text-obsidian-950'
+                    : 'bg-obsidian-900/90 text-white';
+                const fallbackImg = `https://placehold.co/800x500/1E293B/F8FAFC?text=${encodeURIComponent(car.title)}`;
+
+                return `
+                <article class="car-card w-full min-w-0 max-w-full bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+                    <div class="min-w-0">
+                        <!-- Vehicle Photo -->
+                        <div class="relative w-full aspect-[16/10] bg-slate-200 overflow-hidden cursor-pointer" onclick="openInspectModal(${car.id})">
+                            <img 
+                                src="${car.image}" 
+                                onerror="this.onerror=null; this.src='${fallbackImg}';"
+                                alt="${car.title}" 
+                                loading="lazy"
+                                class="car-img w-full h-full object-cover object-center transition-transform duration-500"
+                            >
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full ${badgeStyle} text-[11px] font-extrabold tracking-wide shadow-sm">
+                                ${car.condition}
+                            </span>
+                            <button 
+                                onclick="event.stopPropagation(); toggleSaveVehicle(${car.id})" 
+                                aria-label="Save ${car.title}"
+                                class="absolute top-3 right-3 w-9 h-9 rounded-full ${isSaved ? 'bg-amber-500 text-obsidian-950' : 'bg-white/95 text-obsidian-900 hover:bg-obsidian-900 hover:text-white'} flex items-center justify-center shadow-md transition"
+                            >
+                                <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                            </button>
+                        </div>
+
+                        <!-- Vehicle Info -->
+                        <div class="p-4 sm:p-5 min-w-0">
+                            <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                                <span class="uppercase tracking-wider text-amber-600 truncate">${car.year} &bull; ${car.bodyType}</span>
+                                <span class="flex items-center gap-1 text-emerald-700 shrink-0">
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Duty Paid
+                                </span>
+                            </div>
+
+                            <h3 onclick="openInspectModal(${car.id})" class="font-display text-lg sm:text-xl font-extrabold text-obsidian-900 mt-1 hover:text-amber-600 transition cursor-pointer break-words line-clamp-1">
+                                ${car.title}
+                            </h3>
+
+                            <p class="font-display text-xl sm:text-2xl font-extrabold text-obsidian-900 mt-2 truncate">
+                                ${formatPrice(car)}
+                            </p>
+
+                            <!-- Specs Grid -->
+                            <div class="mt-4 pt-3.5 border-t border-slate-100 grid grid-cols-3 gap-2 text-[11px] text-slate-600">
+                                <div class="bg-slate-50 p-2 rounded-xl min-w-0">
+                                    <span class="text-slate-400 block">Mileage</span>
+                                    <span class="font-bold text-obsidian-900 truncate block">${car.mileage}</span>
+                                </div>
+                                <div class="bg-slate-50 p-2 rounded-xl min-w-0">
+                                    <span class="text-slate-400 block">Gearbox</span>
+                                    <span class="font-bold text-obsidian-900 truncate block">Automatic</span>
+                                </div>
+                                <div class="bg-slate-50 p-2 rounded-xl min-w-0">
+                                    <span class="text-slate-400 block">Fuel</span>
+                                    <span class="font-bold text-obsidian-900 truncate block">${car.fuel}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 flex items-center gap-2.5 min-w-0">
+                        <button onclick="openInspectModal(${car.id})" class="flex-1 min-w-0 py-2.5 px-3 rounded-xl bg-obsidian-900 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold transition text-center truncate">
+                            Inspect &amp; Reserve
+                        </button>
+                        <button onclick="toggleSaveVehicle(${car.id})" aria-label="Save Vehicle" class="p-2.5 rounded-xl border border-slate-300 hover:border-obsidian-900 ${isSaved ? 'bg-amber-50 border-amber-500 text-amber-700' : 'text-obsidian-900'} transition shrink-0">
+                            <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- 5. VEHICLE INSPECTION & RESERVATION MODAL ---
+        function openInspectModal(carId) {
+            const car = vehicles.find(v => v.id === carId);
+            if (!car) return;
+
+            const modal = document.getElementById('inspect-modal');
+            const body = document.getElementById('inspect-modal-body');
+            const fallbackImg = `https://placehold.co/800x500/1E293B/F8FAFC?text=${encodeURIComponent(car.title)}`;
+
+            body.innerHTML = `
+                <div class="space-y-5 min-w-0">
+                    <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-slate-200">
+                        <img src="${car.image}" onerror="this.onerror=null; this.src='${fallbackImg}';" alt="${car.title}" class="w-full h-full object-cover">
+                    </div>
+
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-full bg-obsidian-900 text-white text-[11px] font-bold">${car.condition}</span>
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 shrink-0"></i> VIN Verified: ${car.vin}
+                            </span>
+                        </div>
+                        <h3 class="font-display text-xl sm:text-2xl font-extrabold text-obsidian-900 mt-2 break-words">${car.title}</h3>
+                        <p class="font-display text-2xl font-extrabold text-amber-600 mt-1">${formatPrice(car)}</p>
+                    </div>
+
+                    <!-- Specs Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+                            <span class="text-slate-400 block">Year</span>
+                            <strong class="text-obsidian-900 text-sm">${car.year}</strong>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+                            <span class="text-slate-400 block">Mileage</span>
+                            <strong class="text-obsidian-900 text-sm truncate block">${car.mileage}</strong>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+                            <span class="text-slate-400 block">Transmission</span>
+                            <strong class="text-obsidian-900 text-sm truncate block">${car.transmission}</strong>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+                            <span class="text-slate-400 block">Engine</span>
+                            <strong class="text-obsidian-900 text-sm truncate block">${car.engine}</strong>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+                            <span class="text-slate-400 block">Fuel Type</span>
+                            <strong class="text-obsidian-900 text-sm">${car.fuel}</strong>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0">
+                            <span class="text-slate-400 block">Drivetrain</span>
+                            <strong class="text-obsidian-900 text-sm">${car.drivetrain}</strong>
+                        </div>
+                    </div>
+
+                    <!-- Key Features -->
+                    <div>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Certified Features &amp; Trim</h4>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${car.features.map(f => `
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-medium text-slate-700">${f}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Book Inspection / Reserve Form -->
+                    <form onsubmit="submitVehicleBooking(event, '${car.title.replace(/'/g, "\\'")}')" class="pt-4 border-t border-slate-200 space-y-3.5">
+                        <h4 class="font-display text-base font-extrabold text-obsidian-900">Book Showroom Inspection or Reserve Vehicle</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Full Name</label>
+                                <input type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-obsidian-900">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Phone / WhatsApp</label>
+                                <input type="tel" required placeholder="+234 800 000 0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-obsidian-900">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Inspection Date</label>
+                                <input type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-obsidian-900">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Purchase Mode</label>
+                                <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-obsidian-900 focus:outline-none focus:border-obsidian-900">
+                                    <option value="Outright Purchase">Outright Purchase (${formatPrice(car)})</option>
+                                    <option value="Installment Plan">Installment Financing Plan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 px-5 rounded-full bg-obsidian-900 hover:bg-amber-600 text-white font-bold text-sm transition shadow-lg">
+                            Confirm Inspection &amp; Reservation
+                        </button>
+                    </form>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeInspectModal() {
+            const modal = document.getElementById('inspect-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitVehicleBooking(e, carTitle) {
+            e.preventDefault();
+            closeInspectModal();
+            showToast(`Inspection & reservation confirmed for ${carTitle}!`);
+        }
+
+        // --- 6. INTERACTIVE AUTO FINANCING CALCULATOR ---
+        function populateCalcDropdown() {
+            const select = document.getElementById('calc-vehicle-select');
+            const currentSelectedId = select.value || vehicles[0].id;
+            select.innerHTML = vehicles.map(car => `
+                <option value="${car.id}" ${car.id == currentSelectedId ? 'selected' : ''}>
+                    ${car.title} — ${formatPrice(car)}
+                </option>
+            `).join('');
+        }
+
+        function setTenure(months) {
+            selectedTenureMonths = months;
+            document.querySelectorAll('.tenure-btn').forEach(btn => {
+                if (parseInt(btn.dataset.months, 10) === months) {
+                    btn.className = 'tenure-btn py-2.5 rounded-xl bg-obsidian-900 text-white text-xs sm:text-sm font-bold transition';
+                } else {
+                    btn.className = 'tenure-btn py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 hover:border-obsidian-900 transition';
+                }
+            });
+            updateFinancingCalc();
+        }
+
+        function updateFinancingCalc() {
+            const carId = parseInt(document.getElementById('calc-vehicle-select').value, 10);
+            const car = vehicles.find(v => v.id === carId) || vehicles[0];
+            const downPct = parseInt(document.getElementById('calc-downpayment').value, 10);
+
+            const basePrice = currency === 'NGN' ? car.priceNGN : car.priceUSD;
+            const symbol = currency === 'NGN' ? '₦' : '$';
+            const locale = currency === 'NGN' ? 'en-NG' : 'en-US';
+
+            const deposit = basePrice * (downPct / 100);
+            const financed = basePrice - deposit;
+            const totalWithInterest = financed * (1 + (0.015 * selectedTenureMonths));
+            const monthly = totalWithInterest / selectedTenureMonths;
+
+            const fmt = (val) => symbol + Math.round(val).toLocaleString(locale);
+
+            document.getElementById('calc-downpayment-label').textContent = `${downPct}% (${fmt(deposit)})`;
+            document.getElementById('calc-car-price').textContent = fmt(basePrice);
+            document.getElementById('calc-deposit-amt').textContent = fmt(deposit);
+            document.getElementById('calc-financed-amt').textContent = fmt(financed);
+            document.getElementById('calc-monthly-output').innerHTML = `${fmt(monthly)} <span class="text-sm font-normal text-slate-400">/ mo</span>`;
+        }
+
+        function applyForSelectedCalcVehicle() {
+            const carId = parseInt(document.getElementById('calc-vehicle-select').value, 10);
+            openInspectModal(carId);
+        }
+
+        // --- 7. SAVED GARAGE SLIDE-OVER DRAWER ---
+        function toggleSaveVehicle(carId) {
+            const idx = savedGarageIds.indexOf(carId);
+            const car = vehicles.find(v => v.id === carId);
+            if (idx > -1) {
+                savedGarageIds.splice(idx, 1);
+                showToast(`Removed ${car.title} from Saved Garage`);
+            } else {
+                savedGarageIds.push(carId);
+                showToast(`Saved ${car.title} to your Garage`);
+            }
+            renderInventory();
+            renderGarageDrawer();
+        }
+
+        function renderGarageDrawer() {
+            const badge = document.getElementById('garage-badge');
+            const countText = document.getElementById('garage-count-text');
+            const listEl = document.getElementById('garage-items-list');
+            const footerEl = document.getElementById('garage-footer');
+            const totalEl = document.getElementById('garage-total-value');
+
+            badge.textContent = savedGarageIds.length;
+            countText.textContent = `${savedGarageIds.length} ${savedGarageIds.length === 1 ? 'vehicle' : 'vehicles'} saved`;
+
+            if (savedGarageIds.length === 0) {
+                footerEl.classList.add('hidden');
+                listEl.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-200/80 text-slate-500 flex items-center justify-center mb-3">
+                            <i data-lucide="heart" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-display text-lg font-bold text-obsidian-900">Your Saved Garage is Empty</h4>
+                        <p class="text-xs text-slate-500 mt-1 max-w-xs">Tap the heart icon on any vehicle to compare specifications or reserve a fleet.</p>
+                        <button onclick="toggleGarageDrawer(false)" class="mt-5 px-5 py-2.5 rounded-full bg-obsidian-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-amber-600 transition">
+                            Browse Vehicles
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            footerEl.classList.remove('hidden');
+            let totalValue = 0;
+
+            listEl.innerHTML = savedGarageIds.map(id => {
+                const car = vehicles.find(v => v.id === id);
+                totalValue += currency === 'NGN' ? car.priceNGN : car.priceUSD;
+                const fallbackImg = `https://placehold.co/300x200/1E293B/F8FAFC?text=Car`;
+                return `
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs flex gap-3 items-center min-w-0">
+                    <img src="${car.image}" onerror="this.onerror=null; this.src='${fallbackImg}';" alt="${car.title}" class="w-20 h-14 rounded-xl object-cover bg-slate-100 shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 onclick="toggleGarageDrawer(false); openInspectModal(${car.id});" class="font-display text-sm font-bold text-obsidian-900 truncate cursor-pointer hover:text-amber-600">${car.title}</h4>
+                        <p class="text-xs text-slate-500 truncate">${car.condition} &bull; ${car.mileage}</p>
+                        <p class="text-sm font-extrabold text-obsidian-900 mt-0.5">${formatPrice(car)}</p>
+                    </div>
+                    <button onclick="toggleSaveVehicle(${car.id})" aria-label="Remove from garage" class="p-1.5 text-slate-400 hover:text-red-600 transition shrink-0">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                `;
+            }).join('');
+
+            const symbol = currency === 'NGN' ? '₦' : '$';
+            const locale = currency === 'NGN' ? 'en-NG' : 'en-US';
+            totalEl.textContent = symbol + totalValue.toLocaleString(locale);
+            lucide.createIcons();
+        }
+
+        function toggleGarageDrawer(open) {
+            const drawer = document.getElementById('garage-drawer');
+            if (open) {
+                drawer.classList.remove('hidden');
+                renderGarageDrawer();
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function openBulkInquiryModal() {
+            toggleGarageDrawer(false);
+            const modal = document.getElementById('bulk-inquiry-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBulkInquiryModal() {
+            const modal = document.getElementById('bulk-inquiry-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitBulkInquiry(e) {
+            e.preventDefault();
+            const name = document.getElementById('bulk-name').value;
+            savedGarageIds = [];
+            renderInventory();
+            renderGarageDrawer();
+            closeBulkInquiryModal();
+            e.target.reset();
+            showToast(`Thank you, ${name}! Your Yuslurd Auto reservation is confirmed.`);
+        }
+
+        // --- 8. MOBILE MENU & TOAST NOTIFICATIONS ---
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // --- INITIALIZE APPLICATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            populateCalcDropdown();
+            updateFinancingCalc();
+            renderInventory();
+            renderGarageDrawer();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
